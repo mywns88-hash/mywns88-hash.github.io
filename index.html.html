@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="사내 임직원을 위한 캠페인 행사 안내 페이지입니다. 세부 내용은 추후 공지 예정입니다." />
+    <link rel="icon" href="data:," />
+    <title>사내 캠페인 행사 안내</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#eef3f9;
+        --surface:#ffffff;
+        --surface-soft:#e8eff8;
+        --surface-softer:#f4f8fc;
+        --ink:#16283f;
+        --muted:#5b6f86;
+        --faint:#8496ab;
+        --line:#d7e2ef;
+        --blue:#245b9c;
+        --blue-deep:#173f6e;
+        --blue-darkest:#102e52;
+        --blue-soft:#dbe8f6;
+        --accent:#5b92c9;
+        --notice-bg:#eaf2fb;
+        --notice-line:#b9d1ec;
+        --shadow:0 18px 42px rgba(23,63,110,.10);
+        --shadow-sm:0 8px 24px rgba(23,63,110,.08);
+        --radius:22px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c1828;
+          --surface:#13253d;
+          --surface-soft:#1a304e;
+          --surface-softer:#162a44;
+          --ink:#eef4fc;
+          --muted:#b3c4d8;
+          --faint:#8fa6bd;
+          --line:#29425f;
+          --blue:#7fb0e0;
+          --blue-deep:#a9cbf0;
+          --blue-darkest:#0a1f39;
+          --blue-soft:#213d5e;
+          --accent:#8ab8e6;
+          --notice-bg:#1a3352;
+          --notice-line:#35597f;
+          --shadow:0 18px 42px rgba(0,0,0,.28);
+          --shadow-sm:0 8px 24px rgba(0,0,0,.22);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *,*::before,*::after{transition:none !important; animation:none !important}
+      }
+      body{
+        margin:0;
+        font-family:"IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+        background:var(--bg);
+        color:var(--ink);
+        line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+        word-break:keep-all;
+        overflow-wrap:break-word;
+      }
+      a{color:inherit}
+      .wrap{width:min(1040px,100%);margin:0 auto;padding:0 20px}
+
+      /* ---------- Hero ---------- */
+      .hero{
+        position:relative;
+        overflow:hidden;
+        color:#fff;
+        background:
+          radial-gradient(560px 320px at 88% -10%, rgba(124,176,232,.55), rgba(124,176,232,0) 62%),
+          radial-gradient(460px 300px at -8% 108%, rgba(64,125,190,.55), rgba(64,125,190,0) 60%),
+          linear-gradient(148deg, #102e52 0%, #173f6e 52%, #245b9c 100%);
+      }
+      .hero::after{
+        content:"";
+        position:absolute; inset:auto -70px -120px auto;
+        width:320px;height:320px;border-radius:50%;
+        border:1px solid rgba(255,255,255,.20);
+        box-shadow:0 0 0 34px rgba(255,255,255,.045), 0 0 0 74px rgba(255,255,255,.035);
+        pointer-events:none;
+      }
+      .hero-inner{position:relative;z-index:1;padding-top:52px;padding-bottom:44px}
+      .audience{
+        display:inline-flex;align-items:center;gap:8px;
+        padding:7px 13px;border-radius:999px;
+        background:rgba(255,255,255,.13);
+        border:1px solid rgba(255,255,255,.28);
+        font-size:13px;font-weight:600;letter-spacing:.02em;
+      }
+      .audience svg{width:16px;height:16px;flex:none}
+      h1{
+        margin:20px 0 0;
+        font-size:clamp(34px,6vw,54px);
+        line-height:1.18;
+        font-weight:700;
+        letter-spacing:-.02em;
+      }
+      h1 .thin{display:block;font-weight:500;color:#c8dcf2;font-size:.62em;letter-spacing:-.01em;margin-top:6px}
+      .hero-desc{margin:18px 0 0;max-width:560px;color:#d8e6f5;font-size:16px}
+      .hero-notice{
+        margin-top:26px;
+        display:flex;gap:12px;align-items:flex-start;
+        max-width:640px;
+        padding:15px 17px;
+        border-radius:16px;
+        background:rgba(255,255,255,.11);
+        border:1px solid rgba(255,255,255,.24);
+        backdrop-filter:blur(4px);
+      }
+      .hero-notice svg{width:20px;height:20px;flex:none;margin-top:3px;color:#bcd6f2}
+      .hero-notice p{margin:0;font-size:14.5px;color:#eef4fc}
+      .hero-notice strong{color:#fff}
+
+      /* ---------- Quick facts strip ---------- */
+      .facts{
+        display:grid;grid-template-columns:1fr 1fr;gap:14px;
+        margin-top:-26px;position:relative;z-index:2;
+      }
+      .fact{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:20px 22px;
+        box-shadow:var(--shadow-sm);
+        display:flex;gap:15px;align-items:flex-start;
+      }
+      .fact-icon{
+        flex:none;width:44px;height:44px;border-radius:14px;
+        display:grid;place-items:center;
+        background:var(--surface-soft);color:var(--blue);
+      }
+      .fact-icon svg{width:22px;height:22px}
+      .fact-label{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+      .fact-value{font-size:19px;font-weight:700;color:var(--ink);line-height:1.4;margin-top:2px}
+      .fact-note{font-size:13.5px;color:var(--faint);margin-top:3px}
+
+      /* ---------- Nav ---------- */
+      .nav{
+        position:sticky;top:0;z-index:10;
+        margin-top:30px;
+        background:color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav-inner{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}
+      .nav a{
+        display:inline-flex;align-items:center;
+        min-height:40px;padding:8px 15px;border-radius:999px;
+        font-size:14.5px;font-weight:600;color:var(--muted);
+        text-decoration:none;transition:background .18s ease,color .18s ease;
+      }
+      .nav a:hover{background:var(--surface-soft);color:var(--blue-deep)}
+      .nav a:focus-visible, summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+      .nav a.active{background:var(--blue);color:#fff}
+      @media (prefers-color-scheme: dark){
+        .nav a.active{background:var(--blue-soft);color:var(--ink)}
+      }
+
+      /* ---------- Sections ---------- */
+      main.wrap{padding-top:8px;padding-bottom:10px}
+      section{scroll-margin-top:76px;padding:34px 0 6px}
+      .section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+      h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.015em}
+      .section-sub{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:640px}
+      .badge{
+        display:inline-flex;align-items:center;gap:6px;
+        padding:4px 11px;border-radius:999px;
+        background:var(--notice-bg);border:1px solid var(--notice-line);
+        color:var(--blue-deep);font-size:12.5px;font-weight:700;white-space:nowrap;
+      }
+      .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+      .panel{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        box-shadow:var(--shadow-sm);
+        padding:8px 24px;
+      }
+      .row{
+        display:grid;grid-template-columns:150px 1fr;gap:8px 22px;
+        padding:17px 0;
+      }
+      .row + .row{border-top:1px solid var(--line)}
+      .row dt{font-weight:600;color:var(--muted);font-size:14.5px;display:flex;gap:9px;align-items:flex-start}
+      .row dt svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--accent)}
+      .row dd{margin:0;font-size:16px}
+      .pending{font-weight:700;color:var(--blue-deep)}
+      .row dd .hint{display:block;font-size:13.5px;color:var(--faint);font-weight:400;margin-top:2px}
+
+      /* Program empty state */
+      .program-empty{
+        border:1.5px dashed var(--notice-line);
+        background:var(--surface-softer);
+        border-radius:var(--radius);
+        padding:34px 26px;
+        text-align:center;
+      }
+      .program-empty .icon{
+        width:52px;height:52px;margin:0 auto 14px;border-radius:16px;
+        display:grid;place-items:center;background:var(--surface-soft);color:var(--blue);
+      }
+      .program-empty .icon svg{width:26px;height:26px}
+      .program-empty p{margin:0 auto;max-width:460px;color:var(--muted);font-size:15px}
+      .program-empty strong{color:var(--ink)}
+
+      /* Apply */
+      .apply-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
+      .apply-card{
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:24px;
+      }
+      .apply-card h3{margin:0 0 8px;font-size:17px;font-weight:700}
+      .apply-card p{margin:0;color:var(--muted);font-size:15px}
+      .apply-status{
+        background:linear-gradient(150deg, var(--blue-darkest), var(--blue-deep));
+        color:#fff;border:none;display:flex;flex-direction:column;justify-content:center;gap:6px;
+      }
+      @media (prefers-color-scheme: dark){
+        .apply-status{background:linear-gradient(150deg,#17365c,#1f4a7d)}
+      }
+      .apply-status .status-label{font-size:13px;font-weight:600;letter-spacing:.05em;color:#bcd6f2}
+      .apply-status .status-value{font-size:23px;font-weight:700;line-height:1.35}
+      .apply-status p{color:#d8e6f5;font-size:14px}
+
+      /* FAQ */
+      details{
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:16px;padding:0 20px;margin-top:10px;
+      }
+      summary{
+        cursor:pointer;list-style:none;
+        display:flex;align-items:center;justify-content:space-between;gap:14px;
+        padding:16px 0;font-weight:600;font-size:15.5px;
+      }
+      summary::-webkit-details-marker{display:none}
+      summary .chev{flex:none;width:18px;height:18px;color:var(--accent);transition:transform .2s ease}
+      details[open] summary .chev{transform:rotate(180deg)}
+      details p{margin:0;padding:0 0 18px;color:var(--muted);font-size:15px}
+
+      footer{
+        margin-top:44px;padding:26px 0 40px;
+        border-top:1px solid var(--line);
+        color:var(--faint);font-size:13.5px;
+        display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;
+      }
+      footer p{margin:0}
+
+      @media (max-width:680px){
+        .wrap{padding:0 16px}
+        .hero-inner{padding-top:38px;padding-bottom:52px}
+        .facts{grid-template-columns:1fr;margin-top:-30px}
+        .fact{padding:17px 18px}
+        .row{grid-template-columns:1fr;gap:3px;padding:15px 0}
+        .panel{padding:4px 19px}
+        .apply-grid{grid-template-columns:1fr}
+        section{padding-top:28px}
+        h2{font-size:21px}
+        .nav-inner{gap:2px}
+        .nav a{padding:8px 12px;font-size:14px}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-inner">
+        <span class="audience">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          사내 임직원 대상
+        </span>
+        <h1>사내 캠페인 행사<span class="thin">행사 안내</span></h1>
+        <p class="hero-desc">임직원 여러분을 위한 캠페인 행사 안내 페이지입니다. 행사 제목을 비롯한 세부 내용은 확정되는 대로 이 페이지에 업데이트해 안내드리겠습니다.</p>
+        <div class="hero-notice" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <p><strong>세부 내용은 추후 공지 예정입니다.</strong><br />아래 항목은 아직 확정되지 않아 &lsquo;추후 공지&rsquo;로 표시했습니다.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="facts" aria-label="행사 핵심 정보">
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <div>
+            <div class="fact-label">일시</div>
+            <div class="fact-value">추후 공지</div>
+            <div class="fact-note">날짜와 시간이 확정되면 안내드립니다.</div>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="fact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <div class="fact-label">장소</div>
+            <div class="fact-value">추후 공지</div>
+            <div class="fact-note">장소가 확정되면 안내드립니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="페이지 목차">
+      <div class="wrap nav-inner">
+        <a href="#overview">행사 개요</a>
+        <a href="#program">프로그램 순서</a>
+        <a href="#apply">신청 안내</a>
+        <a href="#contact">문의처</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="section-head">
+          <h2 id="overview-title">행사 개요</h2>
+          <span class="badge">추후 공지</span>
+        </div>
+        <p class="section-sub">행사 제목, 일시, 장소는 확정 후 공지하겠습니다.</p>
+        <dl class="panel">
+          <div class="row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M12 4v16"/><path d="M8 20h8"/></svg>
+              행사 제목
+            </dt>
+            <dd><span class="pending">추후 공지</span><span class="hint">공식 행사명이 확정되면 이 자리에 표시됩니다.</span></dd>
+          </div>
+          <div class="row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              일시
+            </dt>
+            <dd><span class="pending">추후 공지</span><span class="hint">날짜와 시작·종료 시간을 함께 안내드리겠습니다.</span></dd>
+          </div>
+          <div class="row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              장소
+            </dt>
+            <dd><span class="pending">추후 공지</span><span class="hint">장소와 찾아오는 방법을 함께 안내드리겠습니다.</span></dd>
+          </div>
+          <div class="row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              대상
+            </dt>
+            <dd>사내 임직원</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="program" aria-labelledby="program-title">
+        <div class="section-head">
+          <h2 id="program-title">프로그램 순서</h2>
+          <span class="badge">추후 공지</span>
+        </div>
+        <p class="section-sub">프로그램 구성과 진행 순서는 확정 후 안내드리겠습니다.</p>
+        <div class="program-empty">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+          </span>
+          <p><strong>프로그램 순서는 추후 공지 예정입니다.</strong><br />순서와 각 프로그램의 내용이 확정되면 이 자리에 시간표 형태로 게시하겠습니다.</p>
+        </div>
+      </section>
+
+      <section id="apply" aria-labelledby="apply-title">
+        <div class="section-head">
+          <h2 id="apply-title">신청 안내</h2>
+          <span class="badge">추후 공지</span>
+        </div>
+        <p class="section-sub">신청 방법과 신청 기간은 확정 후 안내드리겠습니다.</p>
+        <div class="apply-grid">
+          <div class="apply-card">
+            <h3>신청 방법</h3>
+            <p>신청 방법과 신청 기간은 <strong>추후 공지</strong> 예정입니다. 공지가 게시되면 신청 경로와 마감 일정을 이 자리에 안내하겠습니다. 그전까지는 별도로 신청하실 필요가 없습니다.</p>
+          </div>
+          <div class="apply-card apply-status" role="note">
+            <span class="status-label">신청 상태</span>
+            <span class="status-value">아직 신청을 받지 않습니다</span>
+            <p>신청이 시작되면 이 페이지에서 바로 확인하실 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="section-head">
+          <h2 id="contact-title">문의처</h2>
+          <span class="badge">추후 공지</span>
+        </div>
+        <p class="section-sub">담당 부서와 연락처는 확정 후 안내드리겠습니다.</p>
+        <dl class="panel">
+          <div class="row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M15 21V11h2a2 2 0 0 1 2 2v8"/><path d="M9 9h2M9 13h2M9 17h2"/></svg>
+              담당 부서
+            </dt>
+            <dd><span class="pending">추후 공지</span></dd>
+          </div>
+          <div class="row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              이메일
+            </dt>
+            <dd><span class="pending">추후 공지</span></dd>
+          </div>
+          <div class="row">
+            <dt>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              전화
+            </dt>
+            <dd><span class="pending">추후 공지</span></dd>
+          </div>
+        </dl>
+
+        <details>
+          <summary>
+            세부 내용은 언제 확인할 수 있나요?
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p>행사 제목, 일시와 장소, 프로그램 순서, 신청 방법, 문의처가 확정되는 대로 이 페이지에 반영해 공지하겠습니다. 확정되지 않은 내용은 임의로 기재하지 않았습니다.</p>
+        </details>
+      </section>
+
+      <footer>
+        <p>사내 캠페인 행사 안내 · 사내 임직원 대상</p>
+        <p>세부 내용은 추후 공지 예정입니다.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+        var sections = links.map(function (a) {
+          return document.querySelector(a.getAttribute('href'));
+        }).filter(Boolean);
+        if (!('IntersectionObserver' in window) || !sections.length) return;
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+            });
+          });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+        sections.forEach(function (s) { observer.observe(s); });
+      })();
+    </script>
+  </body>
+</html>
